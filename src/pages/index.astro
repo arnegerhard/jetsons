@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import content from '../data/content.json';
+import videoData from '../data/videos.json';
+
+// die letzten 5 richtigen Filme (länger als 3 Minuten)
+const abenteuer = [...videoData.videos]
+  .filter(v => (v.len ?? 9999) > 180)
+  .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+  .slice(0, 5);
+const sections = [
+  { href: '/club/', title: 'Der Club', text: 'Members, Mördermaschinen und die Alters- & Ehrenabteilung.' },
+  { href: '/on-the-run/', title: 'Treffen 1991–2015', text: '25 Jahre auf Achse: Runs, Customshows und jede Gelegenheit, die Ranzfässer hochzuorgeln.' },
+  { href: '/projekte/', title: 'Projekte & Tipps', text: 'Blutige Finger, blanke Wellen: Motoraufbau, Kupplung, Bremsen – Schrauberwissen ausm Club.' },
+  { href: '/galerie/', title: 'Galerie', text: 'Über 2.000 Bilder aus dem Archiv, endlich wieder was für die Netzhaut.' },
+  { href: '/gsf/', title: 'Gruß an den Süden', text: 'Fast 50.000 Beiträge Schwachsinn mit Niveau (2001–2025) – literarisch wertvoll, oder so.' },
+];
+---
+<Base>
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>Jetsons <span>Lambretta</span> Club</h1>
+      <p>
+        Seit 1990 auf Lambretta unterwegs und immer noch nicht stillzukriegen.
+        Hier lagert das komplette Club-Archiv: Treffenberichte, Schraubertipps,
+        drölf Galerien und die Mördermaschinen der Members. Aktuelles gibt's auf
+        Instagram, bewegte Bilder auf YouTube – hier wird derweil in Ruhe
+        gayschraubt.
+      </p>
+      <div class="actions">
+        <a class="btn" href={content.site.instagram} rel="noopener">Instagram</a>
+        <a class="btn ghost" href="/videos/">Videos</a>
+        <a class="btn ghost" href="/on-the-run/">Treffen-Archiv</a>
+      </div>
+    </div>
+    <img class="hero-logo" src="/logo.png" alt="Jetsons Lambretta Club – Wappen" />
+  </div>
+
+  <ul class="card-grid">
+    {sections.map(s => (
+      <li class="card">
+        <a href={s.href}>
+          <div class="card-body">
+            <strong>{s.title}</strong>
+            <small>{s.text}</small>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  {abenteuer.length > 0 && (
+    <>
+      <h2>Neueste Abenteuer im Sattel</h2>
+      <div class="video-grid">
+        {abenteuer.map(v => (
+          <figure>
+            <iframe
+              src={v.yt ? `https://www.youtube-nocookie.com/embed/${v.yt}` : `https://player.vimeo.com/video/${v.vimeo}?dnt=1`}
+              title={v.title}
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+            <figcaption>{v.title} · {v.year}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </>
+  )}
+</Base>

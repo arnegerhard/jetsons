@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import content from '../../data/content.json';
+
+// newest first by real date (EXIF/file dates + event year); undated go last
+const galleries = [...content.galleries].sort((a, b) =>
+  (b.sortdate || '0000').localeCompare(a.sortdate || '0000') ||
+  a.title.localeCompare(b.title, 'de'));
+---
+<Base title="Galerie" description="Alle Fotogalerien des Jetsons Lambretta Club">
+  <h1>Galerie</h1>
+  <p class="muted">
+    {galleries.length} Galerien, {galleries.reduce((n, g) => n + g.images.length, 0)} Bilder
+    ausm Archiv – Blechbüchsen, Members und das ganze Drumherum.
+  </p>
+  <ul class="card-grid">
+    {galleries.map(g => (
+      <li class="card">
+        <a href={`/galerie/${g.folder}/`}>
+          <div class="cover">
+            <img
+              src={`/wp-content/gallery/${g.folder}/${g.images[0].thumb}`}
+              alt={g.title}
+              loading="lazy"
+            />
+          </div>
+          <div class="card-body">
+            <strong>{g.title}</strong>
+            <small>{g.year ? `${g.year} · ` : ''}{g.images.length} Bilder</small>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

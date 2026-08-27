@@ -1,0 +1,17 @@
+#$MTIMFH
+#$-:Image Map file created by Map THIS!
+#$-:Map THIS! free image map editor by Todd C. Wilson
+#$-:Please do not edit lines starting with "#$"
+#$VERSION:1.30
+#$TITLE:Stefan
+#$DATE:Tue Sep 22 14:26:07 1998
+#$PATH:I:\Scooterist.com\new_html\News_Events\year98\customshow_bremen\
+#$GIF:pix_row1.GIF
+#$FORMAT:ncsa
+#$EOH
+rect yellow1 2,0 74,80
+rect lamcut 77,0 194,80
+rect orange_blue 199,1 335,81
+rect orange 339,0 393,81
+rect bertone1 397,1 490,81
+rect repsol 496,0 579,81

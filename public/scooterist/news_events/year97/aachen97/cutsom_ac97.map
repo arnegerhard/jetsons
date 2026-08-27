@@ -1,0 +1,16 @@
+#$MTIMFH
+#$-:Image Map file created by Map THIS!
+#$-:Map THIS! free image map editor by Todd C. Wilson
+#$-:Please do not edit lines starting with "#$"
+#$VERSION:1.30
+#$TITLE:Stefan
+#$DATE:Thu Sep 10 11:00:29 1998
+#$PATH:I:\Scooterist.com\new_html\News_Events\year97\aachen97\
+#$GIF:custom_ac97.GIF
+#$FORMAT:ncsa
+#$EOH
+rect cx 6,1 113,80
+rect c 120,2 185,80
+rect c 194,3 308,80
+rect cc 317,2 426,80
+rect cccc 433,0 535,80

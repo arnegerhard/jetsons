@@ -1,0 +1,18 @@
+#$MTIMFH
+#$-:Image Map file created by Map THIS!
+#$-:Map THIS! free image map editor by Todd C. Wilson
+#$-:Please do not edit lines starting with "#$"
+#$VERSION:1.30
+#$TITLE:Landsberg Map
+#$DATE:Thu Aug 13 15:13:13 1998
+#$PATH:I:\Scooterist.com\html\News_Events\year97\landsberg\
+#$GIF:rolle_pix.JPG
+#$FORMAT:ncsa
+#$EOH
+rect g 17,29 105,97
+rect f 110,29 188,96
+rect e 191,29 276,97
+rect d 279,29 370,97
+rect c 374,28 457,97
+rect b 461,29 544,98
+rect a 549,28 626,97

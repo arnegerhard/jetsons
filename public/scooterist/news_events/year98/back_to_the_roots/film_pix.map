@@ -1,0 +1,19 @@
+#$MTIMFH
+#$-:Image Map file created by Map THIS!
+#$-:Map THIS! free image map editor by Todd C. Wilson
+#$-:Please do not edit lines starting with "#$"
+#$VERSION:1.30
+#$TITLE:Back to the roots Customshow
+#$AUTHOR:Stefan
+#$DATE:Sat Jul 18 21:11:37 1998
+#$PATH:C:\Scooterrist.com\html\events\back2roots\
+#$GIF:film_pix.GIF
+#$FORMAT:ncsa
+#$EOH
+rect v_west.htm 46,12 150,83
+rect l_gespann.htm 46,92 150,163
+rect v_ss90.htm 45,169 149,240
+rect l_lipovita.htm 45,248 149,319
+rect v_telegabel.htm 44,326 148,397
+rect l_mod1.htm 45,405 149,476
+rect l_mod2.htm 46,485 150,556

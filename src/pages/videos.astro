@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import videoData from '../data/videos.json';
+
+const byDate = (a, b) => (b.date || '').localeCompare(a.date || '');
+const videos = [...videoData.videos].sort(byDate);
+const shorts = [...videoData.shorts].sort(byDate);
+---
+<Base title="Videos" description="Ausfahrt-, Treffen- und Schraubervideos des Jetsons Lambretta Club">
+  <h1>Videos</h1>
+  <p class="muted">
+    Ausfahrten, Treffen, Prüfstand und Schrauberei – bewegte Bilder von unseren
+    YouTube- und Vimeo-Kanälen. Neues erscheint dort, sobald mal wieder einer
+    die Kamera ruhig halten konnte.
+  </p>
+  <div class="video-grid">
+    {videos.map(v => (
+      <figure>
+        <iframe
+          src={v.yt ? `https://www.youtube-nocookie.com/embed/${v.yt}` : `https://player.vimeo.com/video/${v.vimeo}?dnt=1`}
+          title={v.title}
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+        <figcaption>{v.title} · {v.year}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <h2>Shorts</h2>
+  <div class="video-grid shorts">
+    {shorts.map(v => (
+      <figure>
+        <iframe
+          src={v.yt ? `https://www.youtube-nocookie.com/embed/${v.yt}` : `https://player.vimeo.com/video/${v.vimeo}?dnt=1`}
+          title={v.title}
+          loading="lazy"
+          allowfullscreen
+        ></iframe>
+        <figcaption>{v.title} · {v.year}</figcaption>
+      </figure>
+    ))}
+  </div>
+</Base>

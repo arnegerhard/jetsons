@@ -1,0 +1,121 @@
+<HTML>
+<HEAD>
+<TITLE>
+Home of scooterist.com
+</TITLE>
+
+<!-- This Javascript has the sole purpose to provide the rollover effects.
+     Naming convention for gif files and their sizes:
+     xxxx.gif     = Image normally shown (165x30)
+     xxxx_h.gif   = Rollover image (165x30)
+     xxxx_pic.gif = Rollover image shown in main table (395x342)
+-->
+
+
+
+<script language="Javascript">
+
+	XYZImg = new Array()
+	No = 12;
+	XYZImg[1] = new Image()
+	XYZImg[1].src = "news_events_h.gif"
+	XYZImg[2] = new Image()
+	XYZImg[2].src = "classifieds_h.gif"
+	XYZImg[3] = new Image()
+	XYZImg[3].src = "clubs_scene_h.gif"
+	XYZImg[4] = new Image()
+	XYZImg[4].src = "guestbook_h.gif"
+	XYZImg[5] = new Image()
+	XYZImg[5].src = "projects_h.gif"
+	XYZImg[6] = new Image()
+	XYZImg[6].src = "tips_tricks_h.gif"
+	XYZImg[7] = new Image()
+	XYZImg[7].src = "news_events_pic.gif"
+	XYZImg[8] = new Image()
+	XYZImg[8].src = "classifieds_pic.gif"
+	XYZImg[9] = new Image()
+	XYZImg[9].src = "clubs_scene_pic.gif"
+	XYZImg[10] = new Image()
+	XYZImg[10].src = "guestbook_pic.gif"
+	XYZImg[11] = new Image()
+	XYZImg[11].src = "projects_pic.gif"
+	XYZImg[12] = new Image()
+	XYZImg[12].src = "tips_tricks_pic.gif"
+	</script>
+</head>
+
+<!-- die link-farbe nur für erste page -->
+<body BGCOLOR="#FFFFFF" LINK="#C0C0C0" VLINK="#C0C0C0"><style>/* 1998 JS rollovers, reborn as CSS */
+a:hover img[src="news_events.gif"]{content:url("news_events_h.gif")}
+body:has(a[href="news_events/index.html"]:hover) #mainpic{content:url("news_events_pic.jpg")}
+a:hover img[src="classifieds.gif"]{content:url("classifieds_h.gif")}
+body:has(a[href="classifieds/index.html"]:hover) #mainpic{content:url("classifieds_pic.jpg")}
+a:hover img[src="clubs_scene.gif"]{content:url("clubs_scene_h.gif")}
+body:has(a[href="clubs_scene/index.html"]:hover) #mainpic{content:url("clubs_scene_pic.jpg")}
+a:hover img[src="guestbook.gif"]{content:url("guestbook_h.gif")}
+body:has(a[href="guestbook/index.htm"]:hover) #mainpic{content:url("guestbook_pic.jpg")}
+a:hover img[src="projects.gif"]{content:url("projects_h.gif")}
+body:has(a[href="projects/index.html"]:hover) #mainpic{content:url("projects_pic.jpg")}
+a:hover img[src="tips_tricks.gif"]{content:url("tips_tricks_h.gif")}
+</style><script>addEventListener("DOMContentLoaded",()=>{const p={"news_events/index.html": "news_events_pic.jpg", "classifieds/index.html": "classifieds_pic.jpg", "clubs_scene/index.html": "clubs_scene_pic.jpg", "guestbook/index.htm": "guestbook_pic.jpg", "projects/index.html": "projects_pic.jpg"};document.querySelectorAll("a[href]").forEach(a=>{const f=p[a.getAttribute("href")];if(f)a.addEventListener("mouseenter",()=>{document.getElementById("mainpic").src=f})})})</script><div style="position:sticky;top:0;z-index:9999;background:#1c1a15;color:#f5f1e8;font:13px/1.6 sans-serif;padding:4px 12px;text-align:center;">scooterist.com (anno 1999) &ndash; handgekl&ouml;ppelt, vollk&ouml;rprig konserviert &middot; <a href="/" style="color:#f0a596;">zur&uuml;ck zu jetsons.info</a></div><script>document.addEventListener("error",function(e){var t=e.target;t.tagName==="IMG"&&(t.style.display="none")},!0);</script>
+
+<!-- define a table for the entire image, it should be centered -->
+<table width=800 border=0 marginwidth=0 cellpadding=0 cellspacing=0>
+<tr>
+
+<!-- the following table data (td) contains the title. it spans
+     both table columns defined.
+-->
+
+<td colspan=2>
+<img src="title_1st_page.gif" width=800 height=95 alt="scooterist.com"><br clear=all>
+</td>
+</tr>
+
+<!-- the next column contains the selection bar
+-->
+
+<tr width=165>
+<td width=165 valign=top border=0 marginwidth=0>
+<a href="news_events/index.html">
+<img src="news_events.gif" border=0></a><br clear=all>
+<a href="classifieds/index.html">
+<img src="classifieds.gif" border=0></a><br clear=all>
+<a href="clubs_scene/index.html">
+<img src="clubs_scene.gif" border=0></a><br clear=all>
+<a href="guestbook/index.htm">
+<img src="guestbook.gif" border=0></a><br clear=all>
+<a href="projects/index.html">
+<img src="projects.gif" border=0></a><br clear=all>
+<a href="tips_tricks/index.html">
+<img src="tips_tricks.gif" border=0></a><br clear=all>
+</td>
+
+<!-- this table data only holds the image
+-->
+
+<td valign=top>
+<img id="mainpic" src="empty.gif" width=421 height=331 alt="Descriptive image">
+</td>
+</tr>
+</table>
+<font face="arial" color="#121587" size="-2">
+<br>
+<center><a href="classifieds/vespa/vespa_d.html">Advertise</A> your spare parts/scooters on scooterist.com - <A HREF="mailto:stefan@scooterist.com">Send</A> us an eMail.</center> <font color="black"><br>
+<br>
+<center></center><br>
+<br>
+<center>
+<hr width="25%" color="#121587" size="1" align="center">
+<font face="arial" color="#C0C0C0" size="1">
+<A HREF="about/index.html">about</A> scooterist.com<BR>
+Last Update: October, 6th 1998<BR>
+<br>
+<A HREF="projects/vespa_125_2/vespa_125_2.html">New 125/2 pix</A> - 
+<A HREF="news_events/year98/uelzen98/uelzen98.html">Uelzen'98</A> - in German. - 
+<A HREF="news_events/year98/filthy_sly98/filthy_sly98.html">Filthy & Sly'98</A> - now available in English - <a HREF="news_events/year98/customshow_bremen/customshow_bremen.html">Customshow Bremen</A> - in German<BR>
+</font></center>
+</BODY>
+</HTML>
+
+

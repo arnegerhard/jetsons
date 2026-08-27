@@ -1,0 +1,209 @@
+---
+import Base from '../layouts/Base.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import PageCards from '../components/PageCards.astro';
+import content from '../data/content.json';
+
+export function getStaticPaths() {
+  const all = [...content.pages, ...content.posts];
+  return all.map(rec => ({
+    params: { slug: rec.path.replace(/^\/|\/$/g, '') },
+    props: { rec },
+  }));
+}
+
+const { rec } = Astro.props;
+const galleriesById = Object.fromEntries(content.galleries.map(g => [g.gid, g]));
+const byId = Object.fromEntries(content.pages.map(p => [p.id, p]));
+
+// split html on gallery markers so grids render inline where they stood
+const segments = [];
+let rest = rec.html;
+const re = /<!--GALLERY:(\d+)-->/;
+let m;
+while ((m = re.exec(rest))) {
+  if (m.index > 0) segments.push({ html: rest.slice(0, m.index) });
+  const g = galleriesById[Number(m[1])];
+  if (g) segments.push({ gallery: g });
+  rest = rest.slice(m.index + m[0].length);
+}
+if (rest) segments.push({ html: rest });
+
+let children = content.pages
+  .filter(p => p.parent === rec.id)
+  .sort((a, b) => a.menu_order - b.menu_order || a.title.localeCompare(b.title, 'de'));
+if (rec.extra_children) {
+  children = [...children, ...content.pages.filter(p => rec.extra_children.includes(p.id))];
+}
+if (rec.exclude_children) {
+  children = children.filter(c => !rec.exclude_children.includes(c.id));
+}
+if (rec.extra_cards) {
+  children = [...children, ...rec.extra_cards].sort(
+    (a, b) => (a.menu_order ?? 0) - (b.menu_order ?? 0) || a.title.localeCompare(b.title, 'de'));
+}
+
+const yearOf = t => {
+  const m = t.match(/\b(19|20)\d{2}\b/);
+  return m ? Number(m[0]) : 0;
+};
+const groupByYear = items => {
+  const byYear = new Map();
+  for (const it of items) {
+    const y = yearOf(it.title);
+    if (!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y).push(it);
+  }
+  return [...byYear.entries()]
+    .sort((a, b) => b[0] - a[0])
+    .map(([year, items]) => ({
+      label: year || 'Weitere',
+      items: items.sort((a, b) => a.title.localeCompare(b.title, 'de')),
+    }));
+};
+
+// optional grouping of subpages by the year in their title
+let childGroups = null;
+if (rec.group_children_by_year) {
+  childGroups = groupByYear(children);
+}
+
+// Treffen hub: pull events up from the year pages, grouped by year, newest first
+let treffenGroups = null;
+if (rec.group_grandchildren_by_year) {
+  const yearPages = children.filter(c => /^\d{4}$/.test(c.title.trim()))
+    .sort((a, b) => b.title.localeCompare(a.title));
+  const rest = children.filter(c => !/^\d{4}$/.test(c.title.trim()));
+  treffenGroups = yearPages.map(y => ({
+    label: y.title.trim(),
+    items: content.pages
+      .filter(p => p.parent === y.id)
+      .sort((a, b) => a.menu_order - b.menu_order || a.title.localeCompare(b.title, 'de')),
+  })).filter(g => g.items.length > 0);
+  if (rest.length > 0) treffenGroups.push({ label: 'Weitere', items: rest });
+  children = [];
+}
+
+// events of a subpage inlined onto this page, grouped by year
+let eventGroups = null;
+if (rec.inline_events_of) {
+  const eventsRec = content.pages.find(p => p.id === rec.inline_events_of);
+  const extras = eventsRec?.extra_children ?? [];
+  const events = content.pages.filter(
+    p => p.parent === rec.inline_events_of || extras.includes(p.id));
+  eventGroups = groupByYear(events);
+  // drop the events hub and inlined pages from the Unterseiten cards
+  children = children.filter(
+    c => c.id !== rec.inline_events_of && !extras.includes(c.id));
+}
+
+// full news archive (all blog posts, newest first, grouped by year)
+let postGroups = null;
+if (rec.show_posts_archive) {
+  const sorted = [...content.posts].sort((a, b) => b.date.localeCompare(a.date));
+  const byYear = new Map();
+  for (const p of sorted) {
+    const y = p.date.slice(0, 4);
+    if (!byYear.has(y)) byYear.set(y, []);
+    byYear.get(y).push(p);
+  }
+  postGroups = [...byYear.entries()].map(([year, items]) => ({ year, items }));
+}
+
+// breadcrumbs
+const crumbs = [];
+let cur = byId[rec.parent];
+while (cur) { crumbs.unshift(cur); cur = byId[cur.parent]; }
+---
+<Base title={rec.title}>
+  {crumbs.length > 0 && (
+    <p class="breadcrumbs">
+      <a href="/">Start</a>
+      {crumbs.map(c => <> / <a href={c.path}>{c.title}</a></>)}
+      {' / '}{rec.title}
+    </p>
+  )}
+  <h1>{rec.title}</h1>
+  {rec.type === 'post' && <p class="muted">{rec.date}</p>}
+
+  <div class="content">
+    {segments.map(seg =>
+      seg.gallery
+        ? <GalleryGrid gallery={seg.gallery} heading={false} />
+        : <Fragment set:html={seg.html} />
+    )}
+  </div>
+
+  {treffenGroups && (
+    <>
+      <h2>Alle Treffen</h2>
+      {treffenGroups.map(g => (
+        <>
+          <h3 class="year-group">{g.label}</h3>
+          <PageCards items={g.items} />
+        </>
+      ))}
+    </>
+  )}
+
+  {eventGroups && (
+    <>
+      <h2>Jetsons Events</h2>
+      {eventGroups.map(g => (
+        <>
+          <h3 class="year-group">{g.label}</h3>
+          <PageCards items={g.items} />
+        </>
+      ))}
+    </>
+  )}
+
+  {children.length > 0 && !childGroups && (
+    <>
+      <h2>{rec.children_heading ?? 'Unterseiten'}</h2>
+      <PageCards items={children} />
+    </>
+  )}
+  {childGroups && (
+    <>
+      <h2>Unterseiten</h2>
+      {childGroups.map(g => (
+        <>
+          <h3 class="year-group">{g.label}</h3>
+          <PageCards items={g.items} />
+        </>
+      ))}
+    </>
+  )}
+
+  {postGroups && (
+    <>
+      <h2>News-Archiv</h2>
+      {postGroups.map(g => (
+        <>
+          <h3 class="year-group">{g.year}</h3>
+          <ul class="news-list">
+            {g.items.map(p => (
+              <li>
+                <span class="news-date">{p.date.slice(8, 10)}.{p.date.slice(5, 7)}.</span>
+                <a href={p.path}>{p.title}</a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </>
+  )}
+
+  {rec.comments.length > 0 && (
+    <section class="comments">
+      <h2>Kommentare aus dem Archiv ({rec.comments.length})</h2>
+      {rec.comments.map(c => (
+        <div class="comment">
+          <div class="meta"><strong>{c.author}</strong> · {c.date}</div>
+          <Fragment set:html={c.html} />
+        </div>
+      ))}
+    </section>
+  )}
+</Base>

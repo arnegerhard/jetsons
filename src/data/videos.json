@@ -1,0 +1,364 @@
+{
+  "_hinweis": "Neues Video ergänzen: Block mit yt (YouTube-ID) ODER vimeo (Vimeo-ID), title, date und len (Sekunden) anfügen, dann 'npm run build'. Sortiert wird nach date.",
+  "videos": [
+    {
+      "yt": "oYKpiagRU0o",
+      "title": "Vespa & Lambretta Alpen Rodeo 2025",
+      "year": "2026",
+      "date": "2026-05-10",
+      "len": 347
+    },
+    {
+      "yt": "p3b8mfAoCH8",
+      "title": "Mucho Cal-OR: On the road to LCUSA Lambretta Jamboree Eugene, Oregon 2025",
+      "year": "2025",
+      "date": "2026-02-27",
+      "len": 862
+    },
+    {
+      "yt": "fD8dkXuG7lk",
+      "title": "BFA 325 start after swapping the drive side seal",
+      "year": "2025",
+      "date": "2025-07-06",
+      "len": 8
+    },
+    {
+      "yt": "6Q2PFaoS-LU",
+      "title": "Scooterist Meltdown 2024",
+      "year": "2024",
+      "date": "2024-02-12",
+      "len": 327
+    },
+    {
+      "yt": "alGIcfKsFZw",
+      "title": "CST Clubman",
+      "year": "2023",
+      "date": "2023-07-18",
+      "len": 39
+    },
+    {
+      "yt": "iX42Z1h_D88",
+      "title": "Euro Lambretta Jamboree 2022 – Libramont, Belgium",
+      "year": "2023",
+      "date": "2023-02-13",
+      "len": 461
+    },
+    {
+      "yt": "gR80qT55Tw0",
+      "title": "Lambretta Special 125 / GT240 / clubman dyno run",
+      "year": "2022",
+      "date": "2022-06-06",
+      "len": 97
+    },
+    {
+      "yt": "d5atp5dWNwU",
+      "title": "Euro Lambretta 2015 Österreich Ebensee, Austria",
+      "year": "2022",
+      "date": "2022-02-22",
+      "len": 384
+    },
+    {
+      "yt": "jJnaZRr74RY",
+      "title": "Jetsons Lambretta Club & Friends - Dolomiti Deluxe - Dolomite Alps, 2020",
+      "year": "2022",
+      "date": "2022-02-05",
+      "len": 513
+    },
+    {
+      "vimeo": 439772951,
+      "title": "Lalo 2020",
+      "year": "2020",
+      "date": "2020-07-19",
+      "len": 25
+    },
+    {
+      "yt": "TeCriFf9vow",
+      "title": "Lambretta Targatwin 275 with Tino Clubman",
+      "year": "2019",
+      "date": "2019-10-14",
+      "len": 20
+    },
+    {
+      "yt": "wSPTyEtHOMQ",
+      "title": "Targa twin Lambretta 275 clubman",
+      "year": "2017",
+      "date": "2017-09-09",
+      "len": 7
+    },
+    {
+      "yt": "fnErPOD-rcQ",
+      "title": "Targa Twin 275 first start",
+      "year": "2017",
+      "date": "2017-07-02",
+      "len": 36
+    },
+    {
+      "vimeo": 218660251,
+      "title": "Jetsons Do Monza 2017",
+      "year": "2017",
+      "date": "2017-05-23",
+      "len": 70
+    },
+    {
+      "yt": "h-GdjJPr1EQ",
+      "title": "Preparing Lambretta for YZ250 conversion",
+      "year": "2016",
+      "date": "2016-12-23",
+      "len": 65
+    },
+    {
+      "vimeo": 149983186,
+      "title": "Lammy Jammy 2015",
+      "year": "2015",
+      "date": "2015-12-24",
+      "len": 204
+    },
+    {
+      "yt": "cS0hp6bL0gI",
+      "title": "DS Scheibenbremse",
+      "year": "2014",
+      "date": "2014-06-23",
+      "len": 11
+    },
+    {
+      "yt": "GngnBTe-Wbg",
+      "title": "SIP tach",
+      "year": "2012",
+      "date": "2012-07-02",
+      "len": 50
+    },
+    {
+      "yt": "zT7xx-_I-Dg",
+      "title": "Prüfstand: Fallguy (18.02.2012)",
+      "year": "2012",
+      "date": "2012-02-19",
+      "len": 110
+    },
+    {
+      "yt": "uSMEjp2-FK4",
+      "title": "Hans Günthers Maschine nach erfolgter on-the-run OP, Mindelheim 2011",
+      "year": "2011",
+      "date": "2011-08-04",
+      "len": 42
+    },
+    {
+      "yt": "2JC0VG9kw1k",
+      "title": "Hans Günthers OP Tisch, Mindelheim 2011",
+      "year": "2011",
+      "date": "2011-08-04",
+      "len": 93
+    },
+    {
+      "vimeo": 26494592,
+      "title": "San Francisco to Portland",
+      "year": "2011",
+      "date": "2011-07-15",
+      "len": 197
+    },
+    {
+      "yt": "WgChc5h0wZg",
+      "title": "TV200-TS1200-Gori",
+      "year": "2011",
+      "date": "2011-07-02",
+      "len": 12
+    },
+    {
+      "yt": "UiRTTOKkgwg",
+      "title": "Lambretta 'Love & Pride' RB 25 Dynorun",
+      "year": "2011",
+      "date": "2011-06-13",
+      "len": 119
+    },
+    {
+      "yt": "SxUM9-gm6RA",
+      "title": "Lambretta SX, first start with new MB Piston",
+      "year": "2011",
+      "date": "2011-05-05",
+      "len": 61
+    },
+    {
+      "vimeo": 22463610,
+      "title": "S-type",
+      "year": "2011",
+      "date": "2011-04-15",
+      "len": 44
+    },
+    {
+      "vimeo": 19066249,
+      "title": "Crossing GG Bridge",
+      "year": "2011",
+      "date": "2011-01-22",
+      "len": 37
+    },
+    {
+      "vimeo": 16378063,
+      "title": "EuroLammy 2010 Munich to Gijon",
+      "year": "2010",
+      "date": "2010-10-31",
+      "len": 187
+    },
+    {
+      "vimeo": 14288019,
+      "title": "San Francisco Classic",
+      "year": "2010",
+      "date": "2010-08-20",
+      "len": 206
+    },
+    {
+      "vimeo": 13441310,
+      "title": "Santa Cruz to San Francisco",
+      "year": "2010",
+      "date": "2010-07-18",
+      "len": 114
+    },
+    {
+      "vimeo": 11454932,
+      "title": "Lambretta Only Ride San Francisco 2010",
+      "year": "2010",
+      "date": "2010-05-04",
+      "len": 317
+    },
+    {
+      "vimeo": 11244721,
+      "title": "head to the hills 2010 berkeley, ca",
+      "year": "2010",
+      "date": "2010-04-26",
+      "len": 19
+    },
+    {
+      "vimeo": 7867516,
+      "title": "Big Sur West Coast Lambretta Ride 2009",
+      "year": "2009",
+      "date": "2009-11-28",
+      "len": 67
+    },
+    {
+      "yt": "57y8Mn2XDOU",
+      "title": "Eurolambretta 2009, Lincoln",
+      "year": "2009",
+      "date": "2009-11-24",
+      "len": 26
+    },
+    {
+      "yt": "1tyS_2Vw5Io",
+      "title": "Customshow München 2005",
+      "year": "2008",
+      "date": "2008-09-06",
+      "len": 180
+    },
+    {
+      "yt": "jQ2o72EnImU",
+      "title": "LALO Ride Out 2008",
+      "year": "2008",
+      "date": "2008-05-22",
+      "len": 38
+    },
+    {
+      "yt": "_hihHWGOrsE",
+      "title": "Lambretta TS1 Keilschersyschtem",
+      "year": "2006",
+      "date": "2006-12-31",
+      "len": 68
+    }
+  ],
+  "shorts": [
+    {
+      "yt": "xLWj9GMDCKs",
+      "title": "Lambretta BFA 325 slow idle",
+      "year": "2026",
+      "date": "2026-07-09",
+      "len": 9
+    },
+    {
+      "yt": "Njt3evTQs_4",
+      "title": "Lambretta TV175 Targatwin 275R with a single carb conversion",
+      "year": "2026",
+      "date": "2026-05-26",
+      "len": 51
+    },
+    {
+      "yt": "x7JlbCs1YE0",
+      "title": "Lambretta BFA 325 ride down Pier in Hermosa Beach",
+      "year": "2025",
+      "date": "2025-12-30",
+      "len": 37
+    },
+    {
+      "yt": "3UQC3Pm324U",
+      "title": "Lambretta SIP BFA 325 August 2025 after 2nd rebuild",
+      "year": "2025",
+      "date": "2025-08-20",
+      "len": 12
+    },
+    {
+      "yt": "FkjH9h4s5nw",
+      "title": "BFA325 and GT250 Lambrettas leaving SF for 2025 Jammy in OR",
+      "year": "2025",
+      "date": "2025-07-14",
+      "len": 5
+    },
+    {
+      "yt": "b4MXZelAShM",
+      "title": "Targatwin crank assembly and side play",
+      "year": "2025",
+      "date": "2025-02-11",
+      "len": 5
+    },
+    {
+      "yt": "9uBopGn-Sxg",
+      "title": "Lambretta SIP BFA 325 first start + idle",
+      "year": "2024",
+      "date": "2024-12-09",
+      "len": 11
+    },
+    {
+      "yt": "0GdUUNtAnjc",
+      "title": "Riding my electric Lambretta tv175 to the beach from haight ashbury in San Francisco",
+      "year": "2024",
+      "date": "2024-05-09",
+      "len": 44
+    },
+    {
+      "yt": "40Pg_LQCBPw",
+      "title": "Lambretta SX 150 breakdown near Athens sept 2021",
+      "year": "2022",
+      "date": "2022-09-28",
+      "len": 5
+    },
+    {
+      "yt": "GeHxUEOstz8",
+      "title": "Langstreckenenddämpfer made in Ulm",
+      "year": "2014",
+      "date": "2014-01-03",
+      "len": 20
+    },
+    {
+      "yt": "_mF1wZJYZs8",
+      "title": "Tv175 supermonza",
+      "year": "2013",
+      "date": "2013-12-26",
+      "len": 18
+    },
+    {
+      "yt": "7KrO_Rq29MA",
+      "title": "Supermonza quick ride down the street",
+      "year": "2013",
+      "date": "2013-06-05",
+      "len": 58
+    },
+    {
+      "yt": "lxFVBv4jqig",
+      "title": "Lambretta Supermonza",
+      "year": "2013",
+      "date": "2013-06-01",
+      "len": 23
+    },
+    {
+      "yt": "umPXHFPr-vM",
+      "title": "Lambretta KDX 250, San Francisco",
+      "year": "2007",
+      "date": "2007-08-18",
+      "len": 36
+    }
+  ]
+}

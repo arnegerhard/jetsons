@@ -1,0 +1,26 @@
+---
+const { gallery, heading = true, limit = 0 } = Astro.props;
+const base = `/wp-content/gallery/${gallery.folder}`;
+const images = limit ? gallery.images.slice(0, limit) : gallery.images;
+const more = limit && gallery.images.length > limit;
+---
+{heading && (
+  <div class="gallery-head">
+    <h3>{gallery.title}</h3>
+    <small class="muted">{gallery.images.length} Bilder</small>
+  </div>
+)}
+<div class="gallery-grid">
+  {images.map(img => (
+    <a
+      href={`${base}/${img.file}`}
+      data-lb={`g${gallery.gid}`}
+      data-caption={img.caption || gallery.title}
+    >
+      <img src={`${base}/${img.thumb}`} alt={img.caption || gallery.title} loading="lazy" />
+    </a>
+  ))}
+</div>
+{more && (
+  <p><a href={`/galerie/${gallery.folder}/`}>Alle {gallery.images.length} Bilder ansehen →</a></p>
+)}

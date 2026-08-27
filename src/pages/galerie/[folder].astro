@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import content from '../../data/content.json';
+
+export function getStaticPaths() {
+  return content.galleries.map(g => ({
+    params: { folder: g.folder },
+    props: { gallery: g },
+  }));
+}
+const { gallery } = Astro.props;
+---
+<Base title={gallery.title}>
+  <p class="breadcrumbs"><a href="/">Start</a> / <a href="/galerie/">Galerie</a> / {gallery.title}</p>
+  <h1>{gallery.title}</h1>
+  <GalleryGrid gallery={gallery} heading={false} />
+</Base>

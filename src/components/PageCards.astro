@@ -1,0 +1,20 @@
+---
+const { items } = Astro.props;
+---
+<ul class="card-grid">
+  {items.map(c => (
+    <li class="card">
+      <a href={c.path}>
+        {c.cover && (
+          <div class="cover">
+            <img src={c.cover} alt={c.title} loading="lazy" />
+          </div>
+        )}
+        <div class="card-body">
+          <strong>{c.title}</strong>
+          {c.teaser && <small>{c.teaser.length > 110 ? c.teaser.slice(0, 110) + '…' : c.teaser}</small>}
+        </div>
+      </a>
+    </li>
+  ))}
+</ul>

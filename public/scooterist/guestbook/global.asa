@@ -1,0 +1,18 @@
+<SCRIPT LANGUAGE="VBScript" RUNAT="Server">
+
+</SCRIPT>
+<SCRIPT LANGUAGE=VBScript RUNAT=Server>
+Sub Session_OnStart
+	'==Visual InterDev Generated - DataConnection startspan==
+	'--Project Data Connection
+
+	'---------------------------->Please, change below to reflect the proper server path-----------------
+		AUTHDB_DSN = "driver={Microsoft Access Driver (*.mdb)};DBQ=" & server.mappath("guest98_1.mdb")
+		Session("DataConn_ConnectionString") = AUTHDB_DSN 
+		Session("DataConn_ConnectionTimeout") = 15
+		Session("DataConn_CommandTimeout") = 30
+		Session("DataConn_RuntimeUserName") = ""
+		Session("DataConn_RuntimePassword") = ""
+	'==Visual InterDev Generated - DataConnection endspan==
+End Sub
+</SCRIPT>

@@ -1,0 +1,14 @@
+#$MTIMFH
+#$-:Image Map file created by Map THIS!
+#$-:Map THIS! free image map editor by Todd C. Wilson
+#$-:Please do not edit lines starting with "#$"
+#$VERSION:1.30
+#$TITLE:Stefan Volmari
+#$DATE:Mon Sep 07 14:11:46 1998
+#$PATH:I:\Scooterist.com\new_html\
+#$GIF:title.GIF
+#$FORMAT:ncsa
+#$EOH
+rect english 213,72 269,93
+rect deutsch 277,72 336,91
+rect home 345,72 390,90
