@@ -32,6 +32,32 @@ document.addEventListener('error', function (e) {
     next: box.querySelector('.lb-s-next img')
   };
   var cap = box.querySelector('.lb-caption');
+  var slideEls = {
+    prev: box.querySelector('.lb-s-prev'),
+    next: box.querySelector('.lb-s-next')
+  };
+
+  // Position the neighbour slides by real image widths (fixed gutter between
+  // picture edges) — with slides a full viewport apart, narrow images on big
+  // screens would stay invisible until the very end of the snap.
+  var GUTTER = 40, offL = 0, offR = 0;
+  function layout() {
+    var w = track.clientWidth || innerWidth;
+    var cw = slides.cur.getBoundingClientRect().width || w;
+    var pw = slides.prev.getBoundingClientRect().width || w;
+    var nw = slides.next.getBoundingClientRect().width || w;
+    // adjacent with a gutter — but never closer than "just off-screen at rest"
+    offL = Math.max((cw + pw) / 2 + GUTTER, w / 2 + pw / 2 + 1);
+    offR = Math.max((cw + nw) / 2 + GUTTER, w / 2 + nw / 2 + 1);
+    slideEls.prev.style.transform = 'translateX(' + (-offL) + 'px)';
+    slideEls.next.style.transform = 'translateX(' + offR + 'px)';
+  }
+  [slides.prev, slides.cur, slides.next].forEach(function (im) {
+    im.addEventListener('load', layout);
+  });
+  window.addEventListener('resize', function () {
+    if (box.classList.contains('open')) layout();
+  });
 
   // Solo pictures without a link to a bigger version: make them zoomable too
   // (lightbox shows the same file). Emoticons/icons are skipped.
@@ -91,6 +117,7 @@ document.addEventListener('error', function (e) {
     cap.textContent = (a.getAttribute('data-caption') || '') +
       '  (' + (idx + 1) + '/' + items.length + ')';
     box.classList.add('open');
+    layout();
   }
   function close() {
     box.classList.remove('open');
@@ -102,9 +129,8 @@ document.addEventListener('error', function (e) {
   function slideTo(dir, fromX) {
     if (sliding) return;
     sliding = true;
-    var w = track.clientWidth;
     track.classList.add('anim');
-    track.style.transform = 'translateX(' + (dir ? -dir * w : 0) + 'px)';
+    track.style.transform = 'translateX(' + (dir > 0 ? -offR : dir < 0 ? offL : 0) + 'px)';
     var done = false;
     function finish() {
       if (done) return; done = true;
@@ -153,7 +179,7 @@ document.addEventListener('error', function (e) {
       axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
     }
     if (axis === 'x' && items.length > 1) {
-      track.style.transform = 'translateX(' + dx + 'px)';
+      track.style.transform = 'translateX(' + Math.max(-offR, Math.min(offL, dx)) + 'px)';
     }
   }, { passive: true });
   box.addEventListener('touchend', function (e) {
@@ -199,7 +225,7 @@ document.addEventListener('error', function (e) {
     var w = track.clientWidth;
     var threshold = Math.min(w / 2, 280);
     wAcc += e.deltaX;
-    var acc = Math.max(-w, Math.min(w, wAcc));
+    var acc = Math.max(-offL, Math.min(offR, wAcc));
     track.classList.remove('anim');
     track.style.transform = 'translateX(' + (-acc) + 'px)';
     clearTimeout(wTimer);
