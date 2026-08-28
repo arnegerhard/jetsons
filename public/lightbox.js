@@ -121,7 +121,11 @@ document.addEventListener('error', function (e) {
   }
   function close() {
     box.classList.remove('open');
+    box.style.opacity = '';
+    track.classList.remove('anim');
+    track.style.transform = '';
     slides.prev.src = slides.cur.src = slides.next.src = '';
+    wAcc = wAccY = 0; wSwallow = false;
   }
 
   // Animate the track to a neighbour (dir = ±1) or back to rest (dir = 0).
@@ -191,7 +195,7 @@ document.addEventListener('error', function (e) {
       var flick = dt < 300 && Math.abs(dx) > 30;       // fast short swipe counts too
       if (Math.abs(dx) > w / 2 || flick) slideTo(dx < 0 ? 1 : -1);
       else slideTo(0);
-    } else if (axis === 'y' && dy > 80 && dt < 600) {
+    } else if (axis === 'y' && Math.abs(dy) > 80 && dt < 600) {
       close();
     }
   }, { passive: true });
@@ -201,16 +205,40 @@ document.addEventListener('error', function (e) {
   // also horizontal mouse wheels) drags the track just like a touch swipe.
   // There is no "gesture end" event, so we snap after a short quiet period —
   // or immediately once past the threshold — and then swallow the momentum tail.
-  var wAcc = 0, wTimer = null, wLast = 0, wSwallow = false, wMag = 0;
+  var wAcc = 0, wAccY = 0, wTimer = null, wLast = 0, wSwallow = false, wMag = 0;
   box.addEventListener('wheel', function (e) {
     if (!box.classList.contains('open')) return;
     e.preventDefault();                              // page behind must not scroll
-    if (items.length < 2) return;
-    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    var vertical = Math.abs(e.deltaY) > Math.abs(e.deltaX);
+    if (!vertical && items.length < 2) return;
     var now = Date.now();
     var gap = now - wLast;
-    var mag = Math.abs(e.deltaX);
+    var mag = Math.abs(vertical ? e.deltaY : e.deltaX);
     wLast = now;
+    // Two-finger swipe up: pull the picture up and out (with fade) to dismiss.
+    if (vertical) {
+      if (sliding) { wSwallow = true; wMag = mag; return; }
+      if (wSwallow) {
+        var vFresh = gap >= 250 || (mag > 12 && mag > wMag * 1.2);
+        wMag = mag;
+        if (!vFresh) return;
+        wSwallow = false;
+      }
+      wAccY = Math.max(0, wAccY + e.deltaY);
+      track.classList.remove('anim');
+      track.style.transform = 'translateY(' + (-wAccY) + 'px)';
+      box.style.opacity = Math.max(0, 1 - wAccY / 500);
+      clearTimeout(wTimer);
+      if (wAccY > 160) { wSwallow = true; close(); return; }
+      wTimer = setTimeout(function () {               // not enough: settle back
+        wAccY = 0; wSwallow = true;
+        track.classList.add('anim');
+        track.style.transform = 'translateY(0px)';
+        box.style.opacity = '';
+        setTimeout(function () { track.classList.remove('anim'); track.style.transform = ''; }, 320);
+      }, 140);
+      return;
+    }
     // After a snap, the trackpad keeps sending decaying momentum events for up
     // to a second or more. Those belong to the finished gesture: swallow them —
     // but momentum only ever decays, so a pause OR a delta jumping back up
