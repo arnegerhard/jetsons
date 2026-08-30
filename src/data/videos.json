@@ -2,6 +2,13 @@
   "_hinweis": "Neues Video ergänzen: Block mit yt (YouTube-ID) ODER vimeo (Vimeo-ID), title, date und len (Sekunden) anfügen, dann 'npm run build'. Sortiert wird nach date.",
   "videos": [
     {
+      "yt": "Ukb5DzZTnbE",
+      "title": "San Francisco Classic Scooter Rally 2026",
+      "year": "2026",
+      "date": "2026-08-29",
+      "len": 576
+    },
+    {
       "yt": "oYKpiagRU0o",
       "title": "Vespa & Lambretta Alpen Rodeo 2025",
       "year": "2026",
