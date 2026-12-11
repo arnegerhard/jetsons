@@ -20,6 +20,8 @@ const path = Astro.url.pathname;
 const activeHref = nav
   .filter(n => path.startsWith(n.href))
   .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+import impressum from '../data/impressum.json';
+const hatImpressum = impressum.name && impressum.strasse && impressum.ort && impressum.email;
 ---
 <!doctype html>
 <html lang="de">
@@ -54,6 +56,7 @@ const activeHref = nav
     <p>
       <strong>Jetsons Lambretta Club</strong> · seit 1990 ·
       <a href={site.instagram} rel="noopener">Instagram</a>
+      {hatImpressum && <> · <a href="/kontakt/#impressum">Impressum</a></>}
     </p>
     <p class="muted">
       Hier lagert das komplette Archiv unseres alten Internetauftritts

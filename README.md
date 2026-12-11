@@ -25,8 +25,10 @@ Für den Deploy muss `wrangler` einmalig als arne@jetsons.info eingeloggt sein
 - **Videos**: `src/data/videos.json` – Block mit `yt` (YouTube-ID) oder `vimeo`
   (Vimeo-ID), `title`, `date`, `len` (Sekunden) anfügen, dann bauen + deployen.
   Die Startseite zeigt automatisch die neuesten 5 Videos über 3 Minuten.
-- **Seiten/Texte**: `src/data/content.json` (generiert, aber direkt editierbar)
-  bzw. die Astro-Seiten unter `src/pages/`.
+- **Seiten/Texte**: `src/data/content.json` ist das Original – direkt editieren.
+  Es gibt keinen Generator mehr, der darüberschreibt. Eigene Astro-Seiten
+  liegen unter `src/pages/`.
+- **Impressum**: `src/data/impressum.json`
 - **Neue Galerie**: Bilder nach `public/wp-content/gallery/<name>/` legen
   (plus `thumbs/thumbs_<datei>` in 480px, z.B. per
   `sips -Z 480 bild.jpg --out thumbs/thumbs_bild.jpg`) und einen Eintrag in
@@ -43,12 +45,8 @@ Für den Deploy muss `wrangler` einmalig als arne@jetsons.info eingeloggt sein
 - `src/layouts/Base.astro` – Rahmen, Navigation, komplettes CSS
 - `src/pages/` – Startseite, Galerie, Videos, Kontakt, `[...slug].astro`
   (alle Archivseiten aus `content.json`)
-- `public/gsf/` – GADS-Archiv „Gruß an den Süden“ (statisch generierte
-  Monatsseiten; eigener HTML-Rahmen, Navigation dort per `tools/gsf_build.py`
-  synchron halten!)
+- `public/gsf/`, `public/customshow/` – GADS-Archiv und Customshow 2009 als
+  fertige HTML-Seiten mit eigenem Kopf: Änderungen an der Navigation dort per
+  Suchen & Ersetzen nachziehen
 - `public/scooterist/` – scooterist.com-Archiv (anno 1999, konserviert)
-- `public/wp-content/` – alle Bilder/Galerien aus dem alten WordPress
-- `tools/` – die Python-Skripte, mit denen das Archiv einmalig aus dem alten
-  WordPress/GSF/scooterist.com gerettet wurde. Sie brauchen die (separat
-  archivierten) Rohdaten und müssen für den normalen Betrieb **nie** wieder
-  laufen; sie liegen hier nur als Dokumentation.
+- `public/wp-content/` – alle Bilder/Galerien

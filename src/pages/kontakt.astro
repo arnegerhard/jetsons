@@ -1,6 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import content from '../data/content.json';
+import impressum from '../data/impressum.json';
+
+const { name, strasse, ort, email, telefon } = impressum;
+const vollstaendig = name && strasse && ort && email;
 ---
 <Base title="Kontakt">
   <h1>Kontakt</h1>
@@ -9,9 +13,21 @@ import content from '../data/content.json';
     <a href={content.site.instagram} rel="noopener">@jetsons.info</a>
   </p>
   <p>
-    <!-- TODO: E-Mail-Adresse und Impressum ergänzen, bevor die Seite live geht. -->
     Man trifft uns außerdem auf Treffen und Customshows im ganzen Land –
     einfach ansprechen, gayrne auch mit Kiste. Wir beißen nicht, wir nehmen
     höchstens einen mit ans Ranzfass.
   </p>
+
+  {vollstaendig && (
+    <section id="impressum">
+      <h2>Impressum</h2>
+      <p>Angaben gemäß § 5 DDG</p>
+      <p>{name}<br />{strasse}<br />{ort}</p>
+      <p>
+        E-Mail: <a href={`mailto:${email}`}>{email}</a>
+        {telefon && <><br />Telefon: {telefon}</>}
+      </p>
+      <p>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: {name}, Anschrift wie oben.</p>
+    </section>
+  )}
 </Base>
