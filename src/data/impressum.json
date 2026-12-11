@@ -1,8 +1,8 @@
 {
   "_hinweis": "Impressum erscheint auf /kontakt/ und als Link im Footer, sobald name, strasse, ort und email ausgefüllt sind. telefon ist optional.",
-  "name": "",
-  "strasse": "",
-  "ort": "",
-  "email": "",
+  "name": "Arne Gerhard",
+  "strasse": "38 Buena Vista Terrace",
+  "ort": "San Francisco, CA 94117, USA",
+  "email": "club@jetsons.info",
   "telefon": ""
 }
