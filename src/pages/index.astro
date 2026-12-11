@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import content from '../data/content.json';
 import videoData from '../data/videos.json';
+import VideoClick from '../components/VideoClick.astro';
 
 // die letzten 5 richtigen Filme (länger als 3 Minuten)
 const abenteuer = [...videoData.videos]
@@ -55,12 +56,7 @@ const sections = [
       <div class="video-grid">
         {abenteuer.map(v => (
           <figure>
-            <iframe
-              src={v.yt ? `https://www.youtube-nocookie.com/embed/${v.yt}` : `https://player.vimeo.com/video/${v.vimeo}?dnt=1`}
-              title={v.title}
-              loading="lazy"
-              allowfullscreen
-            ></iframe>
+            <VideoClick v={v} />
             <figcaption>{v.title} · {v.year}</figcaption>
           </figure>
         ))}

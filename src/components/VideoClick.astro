@@ -1,0 +1,19 @@
+---
+import fs from 'node:fs';
+
+const { v } = Astro.props;
+const kind = v.yt ? 'yt' : 'vimeo';
+const id = v.yt || v.vimeo;
+const provider = v.yt ? 'YouTube' : 'Vimeo';
+const embed = v.yt ? `https://www.youtube-nocookie.com/embed/${id}` : `https://player.vimeo.com/video/${id}?dnt=1`;
+const watch = v.yt ? `https://www.youtube.com/watch?v=${id}` : `https://vimeo.com/${id}`;
+const thumb = `/video-thumbs/${kind}-${id}.jpg`;
+const hasThumb = fs.existsSync(`public${thumb}`);
+---
+<div class="vclick" data-embed={embed} data-title={v.title}>
+  <a href={watch} rel="noopener">
+    {hasThumb && <img src={thumb} alt={v.title} loading="lazy" />}
+    <span class="vclick-btn" aria-hidden="true">▶</span>
+    <span class="vclick-note">Klick lädt das Video von {provider}</span>
+  </a>
+</div>

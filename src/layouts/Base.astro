@@ -31,7 +31,8 @@ const hatImpressum = impressum.name && impressum.strasse && impressum.ort && imp
   <title>{title ? `${title} – ${site.title}` : site.title}</title>
   <meta name="description" content={description} />
   <link rel="icon" href="/favicon.ico" sizes="any" />
-</head>
+  <link rel="stylesheet" href="/video-click.css?v=1" />
+  </head>
 <body>
   <header class="site-head">
     <a class="brand" href="/">
@@ -67,6 +68,7 @@ const hatImpressum = impressum.name && impressum.strasse && impressum.ort && imp
   </footer>
 
   <script src="/lightbox.js?v=10" is:inline defer></script>
+  <script src="/video-click.js?v=1" is:inline defer></script>
 
   <style is:global>
     :root {

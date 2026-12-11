@@ -1,0 +1,11 @@
+/* Videos load from YouTube/Vimeo/Dailymotion only after a click. */
+.vclick{position:relative;aspect-ratio:16/9;width:100%;background:#1c1a15;border-radius:4px;overflow:hidden;margin:.5rem 0}
+.content .vclick,.post .vclick{max-width:36rem}
+.vclick a{display:block;width:100%;height:100%;color:#fff;text-decoration:none}
+.vclick a img{width:100%;height:100%;object-fit:cover;border:0;padding:0;margin:0;border-radius:0;background:none;display:block}
+.vclick-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(191,58,43,.95);border-radius:10px;padding:.35rem 1.2rem;font-size:1.3rem;color:#fff}
+.vclick-note{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.72);color:#fff;font:.75rem/1.4 sans-serif;padding:.3rem .5rem;text-align:center}
+.vclick a:hover .vclick-btn{filter:brightness(1.15)}
+.vclick iframe{position:absolute;inset:0;width:100%!important;height:100%!important;border:0;aspect-ratio:auto}
+.video-grid .vclick{margin:0}
+.video-grid.shorts .vclick{aspect-ratio:9/16}

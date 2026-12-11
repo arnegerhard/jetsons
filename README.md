@@ -25,6 +25,10 @@ Für den Deploy muss `wrangler` einmalig als arne@jetsons.info eingeloggt sein
 - **Videos**: `src/data/videos.json` – Block mit `yt` (YouTube-ID) oder `vimeo`
   (Vimeo-ID), `title`, `date`, `len` (Sekunden) anfügen, dann bauen + deployen.
   Die Startseite zeigt automatisch die neuesten 5 Videos über 3 Minuten.
+  Danach `python3 scripts/video-thumbs.py` ausführen (lädt das Vorschaubild).
+- **Datenschutz**: Nichts direkt von fremden Servern einbinden. Bilder ins Repo
+  legen; Videos in Seitentexten als `<div class="vclick">` (siehe
+  `public/video-click.js`), sonst stimmt `src/pages/datenschutz.astro` nicht mehr.
 - **Seiten/Texte**: `src/data/content.json` ist das Original – direkt editieren.
   Es gibt keinen Generator mehr, der darüberschreibt. Eigene Astro-Seiten
   liegen unter `src/pages/`.

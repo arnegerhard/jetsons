@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import videoData from '../data/videos.json';
+import VideoClick from '../components/VideoClick.astro';
 
 const byDate = (a, b) => (b.date || '').localeCompare(a.date || '');
 const videos = [...videoData.videos].sort(byDate);
@@ -16,12 +17,7 @@ const shorts = [...videoData.shorts].sort(byDate);
   <div class="video-grid">
     {videos.map(v => (
       <figure>
-        <iframe
-          src={v.yt ? `https://www.youtube-nocookie.com/embed/${v.yt}` : `https://player.vimeo.com/video/${v.vimeo}?dnt=1`}
-          title={v.title}
-          loading="lazy"
-          allowfullscreen
-        ></iframe>
+        <VideoClick v={v} />
         <figcaption>{v.title} · {v.year}</figcaption>
       </figure>
     ))}
@@ -31,12 +27,7 @@ const shorts = [...videoData.shorts].sort(byDate);
   <div class="video-grid shorts">
     {shorts.map(v => (
       <figure>
-        <iframe
-          src={v.yt ? `https://www.youtube-nocookie.com/embed/${v.yt}` : `https://player.vimeo.com/video/${v.vimeo}?dnt=1`}
-          title={v.title}
-          loading="lazy"
-          allowfullscreen
-        ></iframe>
+        <VideoClick v={v} />
         <figcaption>{v.title} · {v.year}</figcaption>
       </figure>
     ))}
