@@ -18,7 +18,7 @@ const vollstaendig = name && strasse && ort && email;
     höchstens einen mit ans Ranzfass.
   </p>
 
-  <!--email_off-->
+  <Fragment set:html="<!--email_off-->" />
   {vollstaendig && (
     <section id="impressum">
       <h2>Impressum</h2>
@@ -30,5 +30,5 @@ const vollstaendig = name && strasse && ort && email;
       </p>
     </section>
   )}
-  <!--/email_off-->
+  <Fragment set:html="<!--/email_off-->" />
 </Base>
